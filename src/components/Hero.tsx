@@ -21,7 +21,7 @@ export default function Hero() {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1593784991095-a205069470b6?w=1920&q=80')`,
+            backgroundImage: `url('/images/simba/hero simba.png')`,
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-simba-darker/80 via-simba-darker/60 to-simba-darker" />
