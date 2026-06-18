@@ -17,14 +17,12 @@ export default function Hero() {
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
-      <div className="absolute inset-0">
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `url('/images/simba/hero simba.png')`,
-          }}
+      <div className="absolute inset-0 bg-white">
+        <img
+          src="/images/simba/hero simba.png"
+          alt="SIMBA TV Hero"
+          className="w-full h-full object-contain object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-simba-darker/80 via-simba-darker/60 to-simba-darker" />
       </div>
 
       {/* Blue glow effects */}
@@ -47,7 +45,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-xl md:text-2xl lg:text-3xl text-gray-300 mb-8 max-w-3xl mx-auto"
+          className="text-xl md:text-2xl lg:text-3xl text-gray-700 mb-8 max-w-3xl mx-auto"
         >
           {t.hero.subtitle}
         </motion.p>
@@ -78,10 +76,10 @@ export default function Hero() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: 0.8 + index * 0.1 }}
-              className="flex items-center space-x-2 px-4 py-2 glass rounded-full"
+              className="flex items-center space-x-2 px-4 py-2 bg-white/80 backdrop-blur-sm rounded-full shadow-md"
             >
-              <badge.icon size={18} className="text-cyan-400" />
-              <span className="text-white font-medium text-sm">{badge.text}</span>
+              <badge.icon size={18} className="text-blue-600" />
+              <span className="text-gray-800 font-medium text-sm">{badge.text}</span>
             </motion.div>
           ))}
         </motion.div>
@@ -98,7 +96,7 @@ export default function Hero() {
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}
         >
-          <ChevronDown size={32} className="text-white/50" />
+          <ChevronDown size={32} className="text-gray-600" />
         </motion.div>
       </motion.div>
     </section>
