@@ -24,7 +24,7 @@ export default function Family() {
           >
             <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-orange-500/10">
               <img
-                src="https://images.unsplash.com/photo-1583339522870-0d9f7af965f5?w=800&q=80"
+                src="/images/simba/image famille.png"
                 alt="Family watching TV"
                 className="w-full h-auto"
               />
