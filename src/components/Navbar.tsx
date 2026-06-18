@@ -24,7 +24,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-simba-darker/90 backdrop-blur-md border-b border-white/10">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
@@ -33,10 +33,11 @@ export default function Navbar() {
             className="flex items-center space-x-2"
             whileHover={{ scale: 1.05 }}
           >
-            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-xl">S</span>
-            </div>
-            <span className="text-white font-bold text-xl hidden sm:block">SIMBA</span>
+            <img 
+              src="/images/simba/Simba.png" 
+              alt="SIMBA Logo" 
+              className="h-10 w-auto object-contain"
+            />
           </motion.a>
 
           {/* Desktop Navigation */}
@@ -45,7 +46,7 @@ export default function Navbar() {
               <a
                 key={link.key}
                 href={link.href}
-                className="text-gray-300 hover:text-white text-sm font-medium transition-colors"
+                className="text-gray-600 hover:text-blue-600 text-sm font-medium transition-colors"
               >
                 {t.nav[link.key as keyof typeof t.nav]}
               </a>
@@ -59,20 +60,20 @@ export default function Navbar() {
               onClick={toggleLanguage}
               className="flex items-center space-x-1 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
             >
-              <span className={`text-sm font-medium ${language === 'fr' ? 'text-white' : 'text-gray-400'}`}>FR</span>
-              <span className="text-gray-500">/</span>
-              <span className={`text-sm font-medium ${language === 'en' ? 'text-white' : 'text-gray-400'}`}>EN</span>
+              <span className={`text-sm font-medium ${language === 'fr' ? 'text-blue-600' : 'text-gray-400'}`}>FR</span>
+              <span className="text-gray-300">/</span>
+              <span className={`text-sm font-medium ${language === 'en' ? 'text-blue-600' : 'text-gray-400'}`}>EN</span>
             </button>
 
             {/* Social Icons - Desktop */}
             <div className="hidden md:flex items-center space-x-3">
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-500 transition-colors">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-blue-600 transition-colors">
                 <Facebook size={20} />
               </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-pink-500 transition-colors">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-pink-500 transition-colors">
                 <Instagram size={20} />
               </a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-500 transition-colors">
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-red-500 transition-colors">
                 <Youtube size={20} />
               </a>
             </div>
@@ -80,7 +81,7 @@ export default function Navbar() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden text-white p-2"
+              className="lg:hidden text-gray-700 p-2 hover:text-blue-600"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -95,7 +96,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-simba-darker border-t border-white/10"
+            className="lg:hidden bg-white border-t border-gray-200 shadow-lg"
           >
             <div className="px-4 py-4 space-y-3">
               {navLinks.map((link) => (
@@ -103,19 +104,19 @@ export default function Navbar() {
                   key={link.key}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className="block text-gray-300 hover:text-white py-2 text-base font-medium transition-colors"
+                  className="block text-gray-700 hover:text-blue-600 py-2 text-base font-medium transition-colors"
                 >
                   {t.nav[link.key as keyof typeof t.nav]}
                 </a>
               ))}
-              <div className="flex items-center space-x-4 pt-4 border-t border-white/10">
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-500 transition-colors">
+              <div className="flex items-center space-x-4 pt-4 border-t border-gray-200">
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-blue-600 transition-colors">
                   <Facebook size={24} />
                 </a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-pink-500 transition-colors">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-pink-500 transition-colors">
                   <Instagram size={24} />
                 </a>
-                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-500 transition-colors">
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-red-500 transition-colors">
                   <Youtube size={24} />
                 </a>
               </div>

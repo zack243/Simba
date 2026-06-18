@@ -25,7 +25,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-simba-dark border-t border-white/10">
+    <footer className="bg-white border-t border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           {/* Brand */}
@@ -36,23 +36,24 @@ export default function Footer() {
               viewport={{ once: true }}
               className="flex items-center space-x-2 mb-4"
             >
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-lg flex items-center justify-center">
-                <Tv size={24} className="text-white" />
-              </div>
-              <span className="text-white font-bold text-xl">SIMBA</span>
+              <img 
+                src="/images/simba/Simba.png" 
+                alt="SIMBA Logo" 
+                className="h-10 w-auto object-contain"
+              />
             </motion.div>
-            <p className="text-gray-400 text-sm">{t.footer.slogan}</p>
+            <p className="text-gray-600 text-sm">{t.footer.slogan}</p>
           </div>
 
           {/* Quick Links */}
           <div className="md:col-span-2">
-            <h4 className="text-white font-semibold mb-4">{t.footer.links}</h4>
+            <h4 className="text-gray-900 font-semibold mb-4">{t.footer.links}</h4>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {quickLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-gray-400 hover:text-cyan-400 text-sm transition-colors"
+                  className="text-gray-600 hover:text-blue-600 text-sm transition-colors"
                 >
                   {link.label}
                 </a>
@@ -62,7 +63,7 @@ export default function Footer() {
 
           {/* Social */}
           <div className="md:col-span-1">
-            <h4 className="text-white font-semibold mb-4">{t.footer.follow}</h4>
+            <h4 className="text-gray-900 font-semibold mb-4">{t.footer.follow}</h4>
             <div className="flex space-x-4">
               {socialLinks.map((social) => (
                 <a
@@ -70,7 +71,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 glass rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-cyan-500/20 transition-all"
+                  className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:text-white hover:bg-blue-600 transition-all"
                   aria-label={social.label}
                 >
                   <social.icon size={20} />
@@ -81,7 +82,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="pt-8 border-t border-white/10">
+        <div className="pt-8 border-t border-gray-200">
           <p className="text-center text-gray-500 text-sm">{t.footer.copyright}</p>
         </div>
       </div>
